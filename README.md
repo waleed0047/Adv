@@ -1,6 +1,6 @@
 # NOIR — Atelier 07
 
-A small clothing-shop scene inspired by the supplied reference video and images: rainy, graffiti-marked brick storefront, reflective wet pavement, and a compact amber-lit plaster interior. Cropped photo textures from the supplied references are used on the plaster walls, exposed concrete ceiling, concrete floor, brick, shutter, and wet street. A central rail carries flat 2D jacket cutouts; there are no 3D garments, shoes, or non-clothing products.
+A small clothing-shop scene inspired by the supplied references: the supplied rainy storefront photo is used as the exterior view, with a shutter-like reveal into a compact amber-lit interior. Cropped photo textures from the references are used on the plaster walls, exposed concrete ceiling, concrete floor, brick, shutter, and wet street. A central rail carries flat 2D jacket cutouts; there are no 3D garments, shoes, or non-clothing products.
 
 ## Run locally
 
