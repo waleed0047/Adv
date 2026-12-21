@@ -1,6 +1,6 @@
 # NOIR — Atelier 07
 
-A small clothing-shop scene inspired by the supplied reference video: a rainy, graffiti-marked brick storefront with a rolling shutter opens into a compact, amber-lit plaster interior. A central rail carries flat 2D jacket cutouts; there are no 3D garments, shoes, or non-clothing products.
+A small clothing-shop scene inspired by the supplied reference video and images: rainy, graffiti-marked brick storefront, reflective wet pavement, and a compact amber-lit plaster interior. Cropped photo textures from the supplied references are used on the plaster, concrete floor, brick, shutter, and street. A central rail carries flat 2D jacket cutouts; there are no 3D garments, shoes, or non-clothing products.
 
 ## Run locally
 
