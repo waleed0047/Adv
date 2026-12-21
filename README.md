@@ -1,6 +1,6 @@
 # NOIR — Atelier 07
 
-An immersive fashion-store concept inspired by the supplied reference clip: a dark street-facing entrance opens into a warm, softly glowing boutique with a single clothing rail. Clothing is displayed only as **flat 2D editorial cutout images**; there are no 3D garments, shoes, or non-clothing products.
+A small clothing-shop scene inspired by the supplied reference video: a rainy, graffiti-marked brick storefront with a rolling shutter opens into a compact, amber-lit plaster interior. A central rail carries flat 2D jacket cutouts; there are no 3D garments, shoes, or non-clothing products.
 
 ## Run locally
 
