@@ -1,6 +1,6 @@
 # NOIR — Atelier 07
 
-An immersive fashion-store concept with a navigable Three.js architectural showroom. Clothing is displayed only as **flat 2D editorial cutout images** mounted inside the store; there are no 3D garments, shoes, or non-clothing products.
+An immersive fashion-store concept inspired by the supplied reference clip: a dark street-facing entrance opens into a warm, softly glowing boutique with a single clothing rail. Clothing is displayed only as **flat 2D editorial cutout images**; there are no 3D garments, shoes, or non-clothing products.
 
 ## Run locally
 
