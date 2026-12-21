@@ -1,3 +1,6 @@
+<?php
+// Minimal landing page: display a single welcome heading.
+?>
 <!doctype html>
 <html lang="en">
 <head>
