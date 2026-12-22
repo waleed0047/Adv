@@ -29,8 +29,10 @@ function buildScene(){
  // A modest brick-and-metal storefront, with a rolling shutter at the entrance.
  const brickTex=surfaceTexture('/assets/textures/brick.webp',1,1);const brick=new THREE.MeshStandardMaterial({map:brickTex,color:0xffffff,roughness:.94,metalness:0});for(const x of [-5.15,5.15])addBox(roomGroup,'photo-textured-brick-pier',[x,2.3,2.2],[.5,4.6,.62],brick);
  addBox(roomGroup,'shop-front-lintel',[0,4.58,2.3],[10.5,.25,.56],wood);addBox(roomGroup,'shop-front-sill',[0,.12,2.3],[10.5,.24,.56],wood);
- for(const x of [-3.65,3.65]){const pane=addBox(roomGroup,'shop-window',[x,2.3,2.55],[2.4,4.1,.035],glass);pane.castShadow=false;for(const dx of [-1.55,1.55])addBox(roomGroup,'window-frame',[x+dx,2.3,2.58],[.045,4.15,.06],steel)}
- addBox(roomGroup,'door-left',[-2.35,2.25,2.45],[.06,4.25,.1],steel);addBox(frontGroup,'door-right',[2.35,2.25,2.45],[.06,4.25,.1],steel);addBox(roomGroup,'door-head',[0,4.35,2.45],[4.8,.06,.1],steel);
+ // Open side bays flank the shutter: plaster returns angle back into the shop,
+ // matching the deep, warm recessed storefront in the supplied reference.
+ for(const side of [-1,1]){const wingGeo=new THREE.BufferGeometry();const v=[side*2.52,.18,2.02,side*4.55,.18,-4.7,side*4.55,4.36,-4.7,side*2.52,4.36,2.02];wingGeo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));wingGeo.setIndex([0,1,2,0,2,3]);wingGeo.computeVertexNormals();const wing=new THREE.Mesh(wingGeo,plaster);wing.name='angled-plaster-storefront-return';wing.material.side=THREE.DoubleSide;wing.castShadow=true;wing.receiveShadow=true;roomGroup.add(wing);addBox(roomGroup,'deep-side-reveal',[side*4.55,2.26,-1.34],[.22,4.2,6.7],plaster);addBox(roomGroup,'shutter-guide-rail',[side*2.38,2.28,2.08],[.14,4.48,.16],steel)}
+ addBox(roomGroup,'shutter-head-track',[0,4.48,2.12],[4.9,.16,.22],steel);
  shutterGroup=new THREE.Group();shutterGroup.position.set(0,0,2.2);frontGroup.add(shutterGroup);for(let i=0;i<27;i++)addBox(shutterGroup,'roller-shutter-slat',[0,.13+i*.16,0],[4.6,.105,.06],steel);addShutterArt();
  entryLabel=makeLabel('NOIR  /  DROP 07',0,4.45,2.27,.62);
  // Warm practical lights rather than a grand gallery ceiling.
