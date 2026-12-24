@@ -12,3 +12,5 @@ body.exterior-view #scene{background:transparent}
 .store-ui{z-index:6}
 body.exterior-view #photoRain{opacity:1}
 body.exterior-view .search-open,body.exterior-view .menu-toggle,body.exterior-view .sound-toggle,body.exterior-view .store-footer{display:none!important}
+.topbar{z-index:15;isolation:isolate;background:linear-gradient(180deg,rgba(8,9,10,.9) 0%,rgba(8,9,10,.62) 72%,rgba(8,9,10,0) 100%)}
+.brand,.topbar .top-actions{position:relative;z-index:1;text-shadow:0 1px 5px rgba(0,0,0,.95)}
