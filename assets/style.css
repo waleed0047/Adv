@@ -14,3 +14,6 @@ body.exterior-view #photoRain{opacity:1}
 body.exterior-view .search-open,body.exterior-view .menu-toggle,body.exterior-view .sound-toggle,body.exterior-view .store-footer{display:none!important}
 .topbar{z-index:15;isolation:isolate;background:linear-gradient(180deg,rgba(8,9,10,.9) 0%,rgba(8,9,10,.62) 72%,rgba(8,9,10,0) 100%)}
 .brand,.topbar .top-actions{position:relative;z-index:1;text-shadow:0 1px 5px rgba(0,0,0,.95)}
+#facadeLayer{position:fixed;left:0;top:0;width:1600px;height:900px;z-index:1;pointer-events:none;overflow:hidden;transform-origin:0 0}
+#facadeImage{position:absolute;left:0;top:0;display:block;width:1600px;height:900px}
+#facadeShutter{position:absolute;left:487px;top:223px;display:block;width:626px;height:522px;max-width:none;will-change:transform}
