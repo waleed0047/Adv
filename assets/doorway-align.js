@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 const START = { pos: [0, 3.25, 11.4], look: [0, 3.25, 2.2] }; // outside camera from buildScene/scroll spline
-const END_Z = -6.8;                                          // final inside camera z
+const END_Z = 3.2;                                           // finish projection correction as facade fades away
 const DOOR = { left: -2.35, right: 2.35, floorY: 0, z: 2.2 }; // facade aperture; floor top is y=0
 const IMG = { w: 1600, h: 900, left: 487, right: 1113, bottom: 745 }; // facade px
 const FOCUS_Y = 0.7;                                         // vertical crop anchor
