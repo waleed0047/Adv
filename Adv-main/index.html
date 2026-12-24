@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100f0e"><meta name="description" content="NOIR — a warm, independent clothing shop with a rain-lit storefront and 2D clothing displays.">
+  <title>NOIR — Drop 07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body class="exterior-view">
+  <div id="scene" aria-label="Rainy street outside a small clothing store and its warm 3D interior"></div>
+  <canvas id="facadeLayer" width="1600" height="900" aria-hidden="true"></canvas>
+  <div class="grain"></div>
+  <div id="loading" class="loading"><div class="loading-mark">N<span>.</span></div><div class="loading-line"><i></i></div><p>SETTING THE SCENE</p></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NOIR home">NOIR<span class="brand-dot">.</span><small>CLOTHING STORE</small></a>
+    <nav class="nav-links"><button class="nav-link active" data-view="store">THE ATELIER</button><button class="nav-link" id="campaignLink">COLLECTION 07</button><button class="nav-link" id="aboutLink">OUR WORLD</button></nav>
+    <div class="top-actions"><button class="icon-button search-open" aria-label="Search">⌕</button><button class="wishlist-open" id="openWishlist">SAVED <span id="wishlistCount">0</span></button><button class="cart-open">BAG <span id="cartCount">0</span></button><button class="sound-toggle" aria-label="Toggle ambience">SOUND <i></i></button><button class="menu-toggle" aria-label="Open menu">☰</button></div>
+  </header>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-meta"><span>INDEPENDENT CLOTHING STORE · DROP 07</span><span>OPEN NOW</span></div>
+      <div class="hero-copy"><p class="eyebrow"><span></span> EVERYDAY CLOTHES · NEW DROP</p><h1>DROP<br><em>07.</em></h1><p class="hero-desc">Easy layers, made for everyday.<br>Step inside and find your next favourite.</p><button class="enter-button" id="enterStore"><span>ENTER THE STORE</span><b>↗</b></button></div>
+      <div class="hero-foot"><span>SCROLL TO EXPLORE</span><span class="scroll-mark">↓</span><span>DESIGNED IN PARIS · MADE EVERYWHERE</span></div>
+      <div class="hero-index">07 <span>/</span> 26</div>
+    </section>
+    <section class="store-ui" id="storeUi" aria-hidden="true">
+      <div class="store-top"><div><span class="micro-label">NOIR · DROP 07</span><h2 id="zoneTitle">THE store</h2></div><button class="exit-store" id="exitStore">← BACK OUTSIDE</button></div>
+      <div class="category-rail" id="categoryRail"><button class="category active" data-category="all">ALL CLOTHING</button><button class="category" data-category="outerwear">JACKETS</button><button class="category" data-category="shirts">OVERSHIRTS</button></div>
+      <div class="store-hint"><span class="mouse-icon">◉</span> DRAG TO LOOK AROUND <i></i> SCROLL TO WALK</div>
+      <div class="hotspot-list" id="hotspotList"><button data-hotspot="outerwear"><span>01</span> OUTERWEAR WALL <b>↗</b></button><button data-hotspot="knitwear"><span>02</span> KNITWEAR EDIT <b>↗</b></button><button data-hotspot="shirts"><span>03</span> SHIRT ROOM <b>↗</b></button></div>
+      <div class="view-tools"><button id="resetView" title="Reset view">⌖ <span>RESET VIEW</span></button><button id="soundInStore" title="Toggle sound">♫</button></div>
+    </section>
+    <section class="product-panel" id="productPanel" aria-hidden="true"><button class="panel-close" id="closeProduct" aria-label="Close product">×</button><div class="product-photo-note">CLOTHING PHOTO · 2D</div><div class="product-info"><p class="eyebrow" id="productCategory">NOIR / DROP 07</p><h2 id="productName">RUST WORK JACKET</h2><p class="product-price" id="productPrice">$145</p><p class="product-description" id="productDescription"></p><div class="product-option"><div class="option-heading"><span>COLOUR</span><span id="colorName">OBSIDIAN</span></div><div class="swatches" id="swatches"></div></div><div class="product-option"><div class="option-heading"><span>SIZE</span><button class="size-guide" id="sizeGuide">SIZE GUIDE +</button></div><div class="sizes" id="sizes"></div></div><div class="product-stock"><i></i> IN STOCK · READY TO SHIP</div><button class="add-button" id="addToCart"><span>ADD TO BAG</span><b id="addPrice">$420</b></button><button class="wishlist-button" id="wishlistButton">♡ &nbsp; SAVE TO WISHLIST</button><div class="material-note" id="materialNote"></div><div class="recently-viewed" id="recentItems"></div></div></section>
+    <section class="cart-drawer" id="cartDrawer" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>THE BAG <span id="drawerCount">(0)</span></h2></div><button class="drawer-close" id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="empty-cart" id="emptyCart"><span>—</span><p>A good thing takes time.<br>Your bag is waiting.</p></div><div class="cart-bottom"><div class="subtotal"><span>SUBTOTAL</span><strong id="subtotal">$0</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="checkout-button" id="checkoutButton">CONTINUE TO CHECKOUT <b>↗</b></button><small>SECURE CHECKOUT · COMPLIMENTARY RETURNS</small></div></section>
+    <section class="search-overlay" id="searchOverlay" aria-hidden="true"><button id="closeSearch" class="search-close">×</button><p class="eyebrow">FIND YOUR FORM</p><input id="searchInput" type="search" placeholder="Search the collection…" autocomplete="off"><div id="searchResults" class="search-results"></div></section>
+    <section class="checkout-overlay" id="checkoutOverlay" aria-hidden="true"><button id="closeCheckout" class="search-close">×</button><p class="eyebrow">NOIR / CHECKOUT</p><h2>Almost<br><em>yours.</em></h2><p>Checkout is ready for your store's payment provider.<br>Connect Stripe or your preferred gateway to accept payments.</p><div class="checkout-summary" id="checkoutSummary"></div><button class="checkout-button" id="backToBag">RETURN TO YOUR BAG</button></section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <footer class="store-footer"><span>© NOIR CLOTHING · DROP 07</span><span>OPEN DAILY</span></footer>
+  <script type="module" src="/assets/app.js"></script>
+  <script>setTimeout(() => document.getElementById('loading')?.classList.add('done'), 1800);</script>
+</body>
+</html>
