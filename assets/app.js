@@ -38,8 +38,9 @@ function buildScene(){
  // Keep the original 7.4 m interior width and 15 m depth; finish all surfaces in neutral exposed concrete.
  const floor=addBox(roomGroup,'concrete-floor',[0,-.12,-3.3],[7.4,.24,11],floorConcrete);floor.receiveShadow=true;
  addBox(roomGroup,'back-wall-joint-shadow',[0,2.3,-8.99],[7.4,4.6,.35],seamMat);addBox(roomGroup,'left-wall-joint-shadow',[-3.7,2.3,-3.3],[.35,4.6,11],seamMat);addBox(roomGroup,'right-wall-joint-shadow',[3.7,2.3,-3.3],[.35,4.6,11],seamMat);
- // Cast-in-place concrete panel grid with form-tie holes, referencing the supplied concrete-room photo.
- const panelYs=[1.12,3.38];for(let row=0;row<panelYs.length;row++){for(let col=0;col<6;col++){const x=-3.025+col*1.21;const panel=addConcretePanel(`rear-concrete-panel-${row}-${col}`,[x,panelYs[row],-8.79],[1.20,2.24,.055],wallConcrete,'back')}for(let col=0;col<9;col++){const z=1.60-col*1.21;for(const side of [-1,1])addConcretePanel(`side-concrete-panel-${side}-${row}-${col}`,[side*3.47,panelYs[row],z],[.05,2.24,1.20],wallConcrete,'side',side)}}
+ // Continuous neutral-grey concrete walls: remove the square panel grid and its tie-hole pattern.
+ addBox(roomGroup,'continuous-rear-concrete-wall',[0,2.3,-8.79],[7.4,4.6,.055],wallConcrete);
+ for(const side of [-1,1])addBox(roomGroup,`continuous-side-concrete-wall-${side}`,[side*3.47,2.3,-3.3],[.05,4.6,11],wallConcrete);
  // Large ceiling slabs with tight dark joints; ceiling plane remains at the original height.
  addBox(roomGroup,'concrete-ceiling-backing',[0,4.60,-3.3],[7.4,.2,11],seamMat);for(let zi=0;zi<4;zi++)for(let xi=0;xi<2;xi++){const center=[xi?1.86:-1.86,4.485,.84-zi*2.74],ceilingPanel=addBox(roomGroup,`ceiling-panel-${zi}-${xi}`,center,[3.66,.045,2.68],ceilingConcrete);setConcreteWorldUV(ceilingPanel,center,'ceiling')}
  // Neutral entry fill and a black ceiling track carrying soft, white 4000K-style spot fixtures.
