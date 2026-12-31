@@ -5,16 +5,16 @@
     <filter id="castShadow" x="-15%" y="-60%" width="130%" height="230%"><feGaussianBlur stdDeviation="8"/></filter>
   </defs>
   <!-- Broad rectangular, three-section roller-shutter cassette matching the provided reference. -->
-  <rect x="440" y="157" width="720" height="79" fill="#020303" opacity=".68" filter="url(#castShadow)"/>
-  <rect x="450" y="160" width="700" height="70" fill="url(#caseEdge)" stroke="#111211" stroke-width="4"/>
-  <image href="shutter-box-panel-1.jpg" x="457" y="164" width="226" height="61" preserveAspectRatio="none"/>
-  <image href="shutter-box-panel-2.jpg" x="687" y="164" width="226" height="61" preserveAspectRatio="none"/>
-  <image href="shutter-box-panel-3.jpg" x="917" y="164" width="226" height="61" preserveAspectRatio="none"/>
-  <rect x="457" y="164" width="686" height="61" fill="url(#caseShade)"/>
+  <rect x="430" y="157" width="740" height="79" fill="#020303" opacity=".68" filter="url(#castShadow)"/>
+  <rect x="440" y="160" width="720" height="70" fill="url(#caseEdge)" stroke="#111211" stroke-width="4"/>
+  <image href="shutter-box-panel-1.jpg" x="450" y="164" width="230" height="61" preserveAspectRatio="none"/>
+  <image href="shutter-box-panel-2.jpg" x="685" y="164" width="230" height="61" preserveAspectRatio="none"/>
+  <image href="shutter-box-panel-3.jpg" x="920" y="164" width="230" height="61" preserveAspectRatio="none"/>
+  <rect x="450" y="164" width="700" height="61" fill="url(#caseShade)"/>
   <!-- Narrow oxidized joints, perimeter lips and worn fasteners, no lettering. -->
-  <path d="M683 164 V225 M913 164 V225" stroke="#121211" stroke-width="5"/>
-  <path d="M685 165 V223 M915 165 V223" stroke="#9a7451" stroke-opacity=".45" stroke-width="1.5"/>
-  <path d="M452 164 H1148 M452 225 H1148" stroke="#b28b62" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M450 229 H1150" stroke="#060708" stroke-width="5"/>
-  <g fill="#8f6c4c" stroke="#171412" stroke-width="1.5"><circle cx="455" cy="168" r="3"/><circle cx="1145" cy="168" r="3"/><circle cx="455" cy="222" r="3"/><circle cx="1145" cy="222" r="3"/></g>
+  <path d="M682.5 164 V225 M917.5 164 V225" stroke="#121211" stroke-width="5"/>
+  <path d="M684 165 V223 M919 165 V223" stroke="#9a7451" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M442 164 H1158 M442 225 H1158" stroke="#b28b62" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M440 229 H1160" stroke="#060708" stroke-width="5"/>
+  <g fill="#8f6c4c" stroke="#171412" stroke-width="1.5"><circle cx="445" cy="168" r="3"/><circle cx="1155" cy="168" r="3"/><circle cx="445" cy="222" r="3"/><circle cx="1155" cy="222" r="3"/></g>
 </svg>
