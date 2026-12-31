@@ -26,16 +26,16 @@ vec2 rings(vec2 q){ vec2 n=vec2(0.), c=floor(q);
   return n;}
 void main(){
   vec2 p=vec2(gl_FragCoord.x, 900.-gl_FragCoord.y);
-  float floorMask=smoothstep(757.,766.,p.y), gutter=smoothstep(852.,862.,p.y);
+  float floorMask=smoothstep(744.,758.,p.y), gutter=smoothstep(852.,862.,p.y);
   float puddle=smoothstep(.42,.62,noise(p/vec2(170.,26.))*.75+noise(p/vec2(55.,11.))*.25);
   float wet=max(puddle,gutter)*floorMask;
   vec2 rip=(rings(p/vec2(34.,13.))+rings(p/vec2(47.,19.)+17.3))*floorMask;
   vec2 flow=vec2(noise(vec2(p.x/40.-t*1.7,p.y/7.))-.5, noise(vec2(p.x/19.-t*2.8,p.y/4.+5.))-.5);
   vec2 off=rip*vec2(5.,7.)*(.3+.7*wet)+flow*vec2(8.,10.)*(gutter+.12*puddle);
   vec3 base=tex(p+off*.6*gutter);
-  vec2 m=vec2(p.x+off.x, 760.-(p.y-760.)*2.6+off.y*2.)+(vec2(noise(p/vec2(5.,2.)),noise(p/vec2(9.,3.)+4.))-.5)*vec2(9.,14.);
-  vec3 refl=(tex(m)+tex(m+vec2(2,13))+tex(m-vec2(2,13))+tex(m+vec2(-1,27)))/4.;
-  vec3 col=mix(base, base*.5+refl*.75, wet*.72);
+  vec2 m=vec2(p.x+off.x, 750.-(p.y-750.)*1.55+off.y*1.3)+(vec2(noise(p/vec2(5.,2.)),noise(p/vec2(9.,3.)+4.))-.5)*vec2(12.,20.);
+  vec3 refl=(tex(m)+tex(m+vec2(4,12))+tex(m-vec2(5,14))+tex(m+vec2(-3,27))+tex(m+vec2(8,38))+tex(m-vec2(9,34)))/6.;
+  vec3 col=mix(base, base*.72+refl*.42, wet*.48);
   float lum=dot(refl,vec3(.3,.6,.1));
   col+=max(0.,rip.x*.35-rip.y)*(.07+lum*.3)*(.35+.65*wet);
   col+=max(0.,flow.y)*gutter*lum*.5;
