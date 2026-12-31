@@ -35,7 +35,7 @@ void main(){
   vec3 base=tex(p+off*.6*gutter);
   vec2 m=vec2(p.x+off.x, 750.-(p.y-750.)*1.55+off.y*1.3)+(vec2(noise(p/vec2(5.,2.)),noise(p/vec2(9.,3.)+4.))-.5)*vec2(12.,20.);
   vec3 refl=(tex(m)+tex(m+vec2(4,12))+tex(m-vec2(5,14))+tex(m+vec2(-3,27))+tex(m+vec2(8,38))+tex(m-vec2(9,34)))/6.;
-  vec3 col=mix(base, base*.72+refl*.42, wet*.48);
+  vec3 col=mix(base, base*.86+refl*.28, wet*.36);
   float lum=dot(refl,vec3(.3,.6,.1));
   col+=max(0.,rip.x*.35-rip.y)*(.07+lum*.3)*(.35+.65*wet);
   col+=max(0.,flow.y)*gutter*lum*.5;
