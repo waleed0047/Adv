@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <defs><filter id="caseShadow" x="-15%" y="-80%" width="130%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-  <!-- Soft cast shadow only; no drawn outline or decorative border. -->
-  <path d="M438 224 H1162 V236 H438 Z" fill="#030404" opacity=".64" filter="url(#caseShadow)"/>
-  <!-- Weathered three-panel metal face sampled from the supplied shutter-box reference. -->
-  <image href="shutter-box-face.jpg?v=1" x="440" y="160" width="720" height="70" preserveAspectRatio="none"/>
-</svg>
