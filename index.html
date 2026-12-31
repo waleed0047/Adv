@@ -6,12 +6,13 @@
   <title>NOIR — Drop 07</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+  <link rel="stylesheet" href="/assets/style.css?v=8">
+  <script type="importmap">{"imports":{"three":"/assets/vendor/three/build/three.module.js","three/addons/":"/assets/vendor/three/examples/jsm/"}}</script>
 </head>
 <body class="exterior-view">
   <div id="scene" aria-label="Rainy street outside a small clothing store and its warm 3D interior"></div>
-  <div class="exterior-photo" id="exteriorPhoto" aria-hidden="false"></div>
+  <div id="facadeLayer" aria-hidden="true"><img id="facadeImage" src="/assets/images/facade.png?v=3" alt=""><img id="facadeShutter" src="/assets/textures/shutter-2.png" alt=""><img id="facadeDetails" src="/assets/images/facade-details.png?v=16" alt=""></div>
+  <canvas id="photoRain" aria-hidden="true"></canvas>
   <div class="grain"></div>
   <div id="loading" class="loading"><div class="loading-mark">N<span>.</span></div><div class="loading-line"><i></i></div><p>SETTING THE SCENE</p></div>
   <header class="topbar">
@@ -28,7 +29,7 @@
     </section>
     <section class="store-ui" id="storeUi" aria-hidden="true">
       <div class="store-top"><div><span class="micro-label">NOIR · DROP 07</span><h2 id="zoneTitle">THE CLOTHING RAIL</h2></div><button class="exit-store" id="exitStore">← BACK OUTSIDE</button></div>
-      <div class="category-rail" id="categoryRail"><button class="category active" data-category="all">ALL CLOTHING</button><button class="category" data-category="outerwear">JACKETS</button><button class="category" data-category="shirts">OVERSHIRTS</button></div>
+      <div class="category-rail" id="categoryRail"><button class="category active" data-category="all">ALL CLOTHING</button><button class="category" data-category="outerwear">JACKETS</button><button class="category" data-category="shirts">OVERSHIRTS</button><button class="category" data-category="footwear">FOOTWEAR</button></div>
       <div class="store-hint"><span class="mouse-icon">◉</span> DRAG TO LOOK AROUND <i></i> CLICK A PIECE TO DISCOVER</div>
       <div class="hotspot-list" id="hotspotList"><button data-hotspot="outerwear"><span>01</span> OUTERWEAR WALL <b>↗</b></button><button data-hotspot="knitwear"><span>02</span> KNITWEAR EDIT <b>↗</b></button><button data-hotspot="shirts"><span>03</span> SHIRT ROOM <b>↗</b></button></div>
       <div class="view-tools"><button id="resetView" title="Reset view">⌖ <span>RESET VIEW</span></button><button id="soundInStore" title="Toggle sound">♫</button></div>
@@ -40,7 +41,7 @@
     <div class="toast" id="toast" role="status"></div>
   </main>
   <footer class="store-footer"><span>© NOIR CLOTHING · DROP 07</span><span>OPEN DAILY</span></footer>
-  <script type="module" src="/assets/app.js"></script>
+  <script type="module" src="/assets/app.js?v=7"></script>
   <script>setTimeout(() => document.getElementById('loading')?.classList.add('done'), 1800);</script>
 </body>
 </html>
