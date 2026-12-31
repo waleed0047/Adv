@@ -1,36 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
   <defs>
-    <linearGradient id="housingShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#11100f" stop-opacity=".18"/>
-      <stop offset=".22" stop-color="#271d16" stop-opacity=".02"/>
-      <stop offset=".72" stop-color="#171411" stop-opacity=".08"/>
-      <stop offset="1" stop-color="#050606" stop-opacity=".4"/>
-    </linearGradient>
-    <linearGradient id="housingSide" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#090a0b"/>
-      <stop offset=".28" stop-color="#725037"/>
-      <stop offset=".58" stop-color="#332821"/>
-      <stop offset=".86" stop-color="#785337"/>
-      <stop offset="1" stop-color="#090a0b"/>
-    </linearGradient>
-    <linearGradient id="housingLip" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a18564" stop-opacity=".68"/>
-      <stop offset=".36" stop-color="#302820"/>
-      <stop offset="1" stop-color="#08090a"/>
-    </linearGradient>
-    <filter id="castShadow" x="-15%" y="-65%" width="130%" height="250%"><feGaussianBlur stdDeviation="8"/></filter>
-    <clipPath id="curvedHousing"><path d="M452 185 Q452 160 476 160 H1125 Q1149 160 1149 185 V225 H452 Z"/></clipPath>
+    <linearGradient id="caseEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131414"/><stop offset=".18" stop-color="#35302b"/><stop offset=".76" stop-color="#272421"/><stop offset="1" stop-color="#090a0b"/></linearGradient>
+    <linearGradient id="caseShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090a" stop-opacity=".34"/><stop offset=".26" stop-color="#181512" stop-opacity=".02"/><stop offset=".82" stop-color="#090a0a" stop-opacity=".08"/><stop offset="1" stop-color="#020303" stop-opacity=".48"/></linearGradient>
+    <filter id="castShadow" x="-15%" y="-60%" width="130%" height="230%"><feGaussianBlur stdDeviation="8"/></filter>
   </defs>
-  <!-- Broad, soft rain-darkened shadow behind the enlarged housing. -->
-  <path d="M444 184 Q452 157 477 157 H1124 Q1149 157 1157 184 L1149 235 H452 Z" fill="#030405" opacity=".68" filter="url(#castShadow)"/>
-  <!-- Enlarged continuous shutter cassette, weathered with the same rust and paint wear as the shutter. -->
-  <path d="M452 185 Q452 160 476 160 H1125 Q1149 160 1149 185 V225 H452 Z" fill="#25201b" stroke="#090a0b" stroke-width="4"/>
-  <image href="shutter-box-crop.jpg?v=2" x="460" y="163" width="681" height="59" preserveAspectRatio="none" clip-path="url(#curvedHousing)"/>
-  <path d="M452 185 Q452 160 476 160 H1125 Q1149 160 1149 185 V225 H452 Z" fill="url(#housingShade)"/>
-  <!-- End plates, worn rolled lip and small corroded fasteners; no lettering or sign. -->
-  <path d="M452 186 Q452 160 476 160 H489 V225 H452 Z M1112 160 H1125 Q1149 160 1149 186 V225 H1112 Z" fill="url(#housingSide)" stroke="#11100e" stroke-width="2"/>
-  <path d="M458 181 Q462 164 480 164 H1121 Q1139 164 1143 181" fill="none" stroke="#c4a17a" stroke-opacity=".56" stroke-width="2.5"/>
-  <path d="M454 218 H1147 Q1149 218 1149 223 V230 H452 V223 Q452 218 454 218 Z" fill="url(#housingLip)" stroke="#08090a" stroke-width="2"/>
-  <path d="M462 227 H1139" stroke="#ad8962" stroke-opacity=".5" stroke-width="1.6"/>
-  <g fill="#98734e" stroke="#17120f" stroke-width="1.5"><circle cx="466" cy="177" r="3"/><circle cx="1135" cy="177" r="3"/><circle cx="466" cy="211" r="2.7"/><circle cx="1135" cy="211" r="2.7"/></g>
+  <!-- Broad rectangular, three-section roller-shutter cassette matching the provided reference. -->
+  <rect x="440" y="157" width="720" height="79" fill="#020303" opacity=".68" filter="url(#castShadow)"/>
+  <rect x="450" y="160" width="700" height="70" fill="url(#caseEdge)" stroke="#111211" stroke-width="4"/>
+  <image href="shutter-box-panel-1.jpg" x="457" y="164" width="226" height="61" preserveAspectRatio="none"/>
+  <image href="shutter-box-panel-2.jpg" x="687" y="164" width="226" height="61" preserveAspectRatio="none"/>
+  <image href="shutter-box-panel-3.jpg" x="917" y="164" width="226" height="61" preserveAspectRatio="none"/>
+  <rect x="457" y="164" width="686" height="61" fill="url(#caseShade)"/>
+  <!-- Narrow oxidized joints, perimeter lips and worn fasteners, no lettering. -->
+  <path d="M683 164 V225 M913 164 V225" stroke="#121211" stroke-width="5"/>
+  <path d="M685 165 V223 M915 165 V223" stroke="#9a7451" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M452 164 H1148 M452 225 H1148" stroke="#b28b62" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M450 229 H1150" stroke="#060708" stroke-width="5"/>
+  <g fill="#8f6c4c" stroke="#171412" stroke-width="1.5"><circle cx="455" cy="168" r="3"/><circle cx="1145" cy="168" r="3"/><circle cx="455" cy="222" r="3"/><circle cx="1145" cy="222" r="3"/></g>
 </svg>
