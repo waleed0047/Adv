@@ -1,30 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
   <defs>
-    <linearGradient id="housingShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0c0d0e" stop-opacity=".78"/>
-      <stop offset=".15" stop-color="#191817" stop-opacity=".22"/>
-      <stop offset=".75" stop-color="#1d1713" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#050606" stop-opacity=".9"/>
+    <linearGradient id="housingFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151515" stop-opacity=".38"/>
+      <stop offset=".18" stop-color="#4b382b" stop-opacity=".06"/>
+      <stop offset=".68" stop-color="#1b1714" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#050607" stop-opacity=".72"/>
     </linearGradient>
-    <linearGradient id="endCap" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#090b0c"/>
-      <stop offset=".35" stop-color="#594233"/>
-      <stop offset=".7" stop-color="#302723"/>
-      <stop offset="1" stop-color="#090b0c"/>
+    <linearGradient id="housingSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#080a0b"/>
+      <stop offset=".18" stop-color="#70513a"/>
+      <stop offset=".48" stop-color="#262321"/>
+      <stop offset=".82" stop-color="#604832"/>
+      <stop offset="1" stop-color="#080a0b"/>
     </linearGradient>
-    <filter id="housingShadow" x="-15%" y="-60%" width="130%" height="240%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="housingLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9b8060" stop-opacity=".65"/>
+      <stop offset=".3" stop-color="#282321"/>
+      <stop offset="1" stop-color="#07090a"/>
+    </linearGradient>
+    <filter id="castShadow" x="-15%" y="-70%" width="130%" height="250%"><feGaussianBlur stdDeviation="7"/></filter>
+    <clipPath id="curvedHousing"><path d="M475 184 Q475 166 493 166 H1107 Q1125 166 1125 184 V215 H475 Z"/></clipPath>
   </defs>
-  <!-- Soft, rain-darkened cast shadow beneath the roller housing. -->
-  <rect x="470" y="170" width="660" height="58" rx="4" fill="#050606" opacity=".72" filter="url(#housingShadow)"/>
-  <!-- Single continuous photo-textured rusty shutter housing. -->
-  <rect x="475" y="169" width="650" height="48" rx="3" fill="#211d1a" stroke="#080a0b" stroke-width="4"/>
-  <image href="shutter-box-crop.jpg" x="479" y="171" width="642" height="42" preserveAspectRatio="none"/>
-  <rect x="479" y="171" width="642" height="42" fill="url(#housingShade)"/>
-  <rect x="475" y="169" width="650" height="48" rx="3" fill="none" stroke="#8b7158" stroke-opacity=".35" stroke-width="1.5"/>
-  <!-- Heavy end plates, worn bolt heads and lower roller lip. -->
-  <rect x="475" y="169" width="12" height="48" fill="url(#endCap)"/>
-  <rect x="1113" y="169" width="12" height="48" fill="url(#endCap)"/>
-  <path d="M477 215 H1123" stroke="#07090a" stroke-width="5"/>
-  <path d="M481 171 H1119" stroke="#c2a17a" stroke-opacity=".32" stroke-width="1.4"/>
-  <g fill="#79634d" stroke="#131313" stroke-width="1"><circle cx="481" cy="177" r="2.4"/><circle cx="1119" cy="177" r="2.4"/><circle cx="481" cy="208" r="2.4"/><circle cx="1119" cy="208" r="2.4"/></g>
+  <!-- Deep, soft shadow ties the casing into the rainy brick facade. -->
+  <path d="M468 183 Q475 163 493 163 H1107 Q1125 163 1132 183 L1124 226 H476 Z" fill="#030405" opacity=".78" filter="url(#castShadow)"/>
+  <!-- One continuous rounded roller-shutter casing, using the real weathered shutter metal. -->
+  <path d="M475 184 Q475 166 493 166 H1107 Q1125 166 1125 184 V215 H475 Z" fill="#171615" stroke="#080a0b" stroke-width="4"/>
+  <image href="shutter-box-crop.jpg" x="479" y="169" width="642" height="43" preserveAspectRatio="none" clip-path="url(#curvedHousing)"/>
+  <path d="M475 184 Q475 166 493 166 H1107 Q1125 166 1125 184 V215 H475 Z" fill="url(#housingFace)"/>
+  <!-- Rounded end cheeks, rolled lower lip, and subdued worn-metal highlights. -->
+  <path d="M475 185 Q475 166 493 166 H494 V215 H475 Z M1106 166 H1107 Q1125 166 1125 185 V215 H1106 Z" fill="url(#housingSide)" stroke="#0a0b0c" stroke-width="2"/>
+  <path d="M478 181 Q480 169 494 169 H1106 Q1120 169 1122 181" fill="none" stroke="#c0a17d" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M477 211 H1123 Q1125 211 1125 215 V220 H475 V215 Q475 211 477 211 Z" fill="url(#housingLip)" stroke="#080a0b" stroke-width="2"/>
+  <path d="M483 218 H1117" stroke="#a78862" stroke-opacity=".32" stroke-width="1.4"/>
+  <g fill="#80674e" stroke="#100f0e" stroke-width="1.5"><circle cx="487" cy="179" r="2.8"/><circle cx="1113" cy="179" r="2.8"/><circle cx="487" cy="204" r="2.4"/><circle cx="1113" cy="204" r="2.4"/></g>
 </svg>
