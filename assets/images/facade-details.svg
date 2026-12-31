@@ -1,20 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <defs>
-    <linearGradient id="caseEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131414"/><stop offset=".18" stop-color="#35302b"/><stop offset=".76" stop-color="#272421"/><stop offset="1" stop-color="#090a0b"/></linearGradient>
-    <linearGradient id="caseShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090a" stop-opacity=".34"/><stop offset=".26" stop-color="#181512" stop-opacity=".02"/><stop offset=".82" stop-color="#090a0a" stop-opacity=".08"/><stop offset="1" stop-color="#020303" stop-opacity=".48"/></linearGradient>
-    <filter id="castShadow" x="-15%" y="-60%" width="130%" height="230%"><feGaussianBlur stdDeviation="8"/></filter>
-  </defs>
-  <!-- Broad rectangular, three-section roller-shutter cassette matching the provided reference. -->
-  <rect x="430" y="157" width="740" height="79" fill="#020303" opacity=".68" filter="url(#castShadow)"/>
-  <rect x="440" y="160" width="720" height="70" fill="url(#caseEdge)" stroke="#111211" stroke-width="4"/>
-  <image href="shutter-box-panel-1.jpg" x="450" y="164" width="230" height="61" preserveAspectRatio="none"/>
-  <image href="shutter-box-panel-2.jpg" x="685" y="164" width="230" height="61" preserveAspectRatio="none"/>
-  <image href="shutter-box-panel-3.jpg" x="920" y="164" width="230" height="61" preserveAspectRatio="none"/>
-  <rect x="450" y="164" width="700" height="61" fill="url(#caseShade)"/>
-  <!-- Narrow oxidized joints, perimeter lips and worn fasteners, no lettering. -->
-  <path d="M682.5 164 V225 M917.5 164 V225" stroke="#121211" stroke-width="5"/>
-  <path d="M684 165 V223 M919 165 V223" stroke="#9a7451" stroke-opacity=".45" stroke-width="1.5"/>
-  <path d="M442 164 H1158 M442 225 H1158" stroke="#b28b62" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M440 229 H1160" stroke="#060708" stroke-width="5"/>
-  <g fill="#8f6c4c" stroke="#171412" stroke-width="1.5"><circle cx="445" cy="168" r="3"/><circle cx="1155" cy="168" r="3"/><circle cx="445" cy="222" r="3"/><circle cx="1155" cy="222" r="3"/></g>
+  <defs><filter id="caseShadow" x="-15%" y="-80%" width="130%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <!-- Soft cast shadow only; no drawn outline or decorative border. -->
+  <path d="M438 224 H1162 V236 H438 Z" fill="#030404" opacity=".64" filter="url(#caseShadow)"/>
+  <!-- Weathered three-panel metal face sampled from the supplied shutter-box reference. -->
+  <image href="shutter-box-face.jpg?v=1" x="440" y="160" width="720" height="70" preserveAspectRatio="none"/>
 </svg>
