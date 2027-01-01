@@ -1,29 +1,13 @@
-// Still wet pavement photo plus fine, depth-scaled rain and small impact details.
+// Still wet pavement photo plus fine rain and small impact details.
 export function createWetGround(source) {
   const canvas = document.createElement('canvas');
   canvas.width = 1600;
   canvas.height = 155; // source rows 745-900
   const pavement = canvas.getContext('2d');
-  const random = Math.random;
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  const makeGroundY = () => 765 + random() * 130;
-  const drops = Array.from({ length: 300 }, () => {
-    const baseLength = 15 + random() * 25;
-    const groundY = makeGroundY();
-    return {
-      x: random() * 1600,
-      y: random() * Math.min(765, groundY),
-      baseLength,
-      speed: 150 + random() * 330,
-      baseOpacity: 0.1 + random() * 0.2,
-      slant: 0.1 + random() * 0.1,
-      groundY,
-      width: 0.85 + random() * 0.15,
-    };
-  });
-  const splashes = [];
-  const ripples = [];
-  let lastFrame = 0;
+
+  const rainDrops=Array.from({length:320},()=>({x:Math.random()*1800,y:Math.random()*900,z:.4+Math.random()*.6,g:770+Math.random()*125}));
+  const splashes=[];
+  let lastRain=0;
 
   function update(_time, src = source) {
     if (!pavement || !src) return false;
@@ -36,84 +20,26 @@ export function createWetGround(source) {
     }
   }
 
-  function rain(ctx) {
-    const now = performance.now();
-    const dt = lastFrame ? clamp((now - lastFrame) / 1000, 0, 0.05) : 1 / 60;
-    lastFrame = now;
-
-    for (const drop of drops) {
-      const oldBottom = drop.y + drop.baseLength;
-      drop.y += drop.speed * dt;
-      drop.x -= drop.speed * drop.slant * dt;
-      const newBottom = drop.y + drop.baseLength;
-
-      if (oldBottom < drop.groundY && newBottom >= drop.groundY) {
-        const count = 2 + Math.floor(random() * 3);
-        for (let i = 0; i < count; i++) {
-          splashes.push({
-            x: drop.x + (random() - 0.5) * 5,
-            y: drop.groundY,
-            vx: (random() - 0.5) * 22,
-            vy: -(32 + random() * 48),
-            age: 0,
-            duration: 0.2,
-            opacity: 0.12 + random() * 0.13,
-          });
-        }
-        if (random() < 0.55) {
-          ripples.push({ x: drop.x, y: drop.groundY, age: 0, duration: 0.42 });
-        }
+  function rain(ctx){
+    const now=performance.now(), dt=Math.min((now-lastRain)/1000,.05); lastRain=now;
+    for(const d of rainDrops){
+      const len=18+30*d.z, speed=900+900*d.z;
+      d.y+=speed*dt; d.x-=speed*dt*.15;
+      if(d.y>=d.g){
+        if(Math.random()<.7) splashes.push({x:d.x,y:d.g,z:d.z,t:0});
+        d.y=-Math.random()*200; d.x=Math.random()*1800; d.g=770+Math.random()*125;
       }
-
-      if (drop.y > 910) {
-        drop.groundY = makeGroundY();
-        drop.y = -drop.baseLength - random() * 160;
-        drop.x = random() * 1800;
-        drop.speed = 150 + random() * 330;
-        drop.baseLength = 15 + random() * 25;
-        drop.baseOpacity = 0.1 + random() * 0.2;
-        drop.slant = 0.1 + random() * 0.1;
-      }
-
-      const depth = clamp((drop.y + 100) / 900, 0, 1);
-      const length = drop.baseLength * (0.42 + depth * 0.58);
-      const opacity = drop.baseOpacity * (0.75 + depth * 0.25);
-      ctx.strokeStyle = `rgba(190,210,230,${opacity})`;
-      ctx.lineWidth = drop.width;
-      ctx.beginPath();
-      ctx.moveTo(drop.x, drop.y);
-      ctx.lineTo(drop.x - length * drop.slant, drop.y + length);
-      ctx.stroke();
+      ctx.strokeStyle=`rgba(200,215,232,${.12+.25*d.z})`; ctx.lineWidth=.8+1.2*d.z;
+      ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x+len*.15,d.y-len); ctx.stroke();
     }
-
-    for (let i = splashes.length - 1; i >= 0; i--) {
-      const splash = splashes[i];
-      splash.age += dt;
-      if (splash.age >= splash.duration) {
-        splashes.splice(i, 1);
-        continue;
-      }
-      splash.vy += 260 * dt;
-      splash.x += splash.vx * dt;
-      splash.y += splash.vy * dt;
-      const alpha = splash.opacity * (1 - splash.age / splash.duration);
-      ctx.fillStyle = `rgba(220,230,238,${alpha})`;
-      ctx.fillRect(splash.x, splash.y, 0.9, 0.9);
-    }
-
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const ripple = ripples[i];
-      ripple.age += dt;
-      if (ripple.age >= ripple.duration) {
-        ripples.splice(i, 1);
-        continue;
-      }
-      const progress = ripple.age / ripple.duration;
-      ctx.beginPath();
-      ctx.ellipse(ripple.x, ripple.y, 1.5 + progress * 8, 0.45 + progress * 1.8, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(210,225,238,${0.12 * (1 - progress)})`;
-      ctx.lineWidth = 0.55;
-      ctx.stroke();
+    for(let i=splashes.length-1;i>=0;i--){
+      const s=splashes[i]; s.t+=dt/.25;
+      if(s.t>=1){splashes.splice(i,1); continue;}
+      const a=1-s.t, r=2+11*s.t*s.z;
+      ctx.strokeStyle=`rgba(215,228,240,${.4*a})`; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.ellipse(s.x,s.y,r,r*.3,0,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle=`rgba(225,236,248,${.7*a})`;
+      for(const k of [-1,-.4,.5,1]) ctx.fillRect(s.x+k*13*s.t, s.y-Math.sin(Math.PI*s.t)*11*s.z*(1.3-Math.abs(k)*.5), 1.8, 1.8);
     }
   }
 

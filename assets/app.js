@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { createWetGround } from './water-effect.js?v=6';
+import { createWetGround } from './water-effect.js?v=7';
 import { alignDoorway } from './doorway-align.js';
 
 const $ = (s, root=document) => root.querySelector(s), $$ = (s, root=document) => [...root.querySelectorAll(s)];
