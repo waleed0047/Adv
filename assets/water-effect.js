@@ -27,19 +27,20 @@ export function createWetGround(source) {
       d.y+=speed*dt; d.x-=speed*dt*.15;
       if(d.y>=d.g){
         const edge=Math.abs(d.x-800);
-        if(d.g<835 && Math.random()<(450-edge)/150) splashes.push({x:d.x,y:d.g,t:0});
+        if(d.g<840 && Math.random()<(520-edge)/200) splashes.push({x:d.x,y:d.g,t:0});
         d.y=-Math.random()*200; d.x=Math.random()*1800; d.g=770+Math.random()*125;
       }
       ctx.strokeStyle=`rgba(200,215,232,${.12+.25*d.z})`; ctx.lineWidth=.8+1.2*d.z;
       ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x+len*.15,d.y-len); ctx.stroke();
     }
     for(let i=splashes.length-1;i>=0;i--){
-      const s=splashes[i]; s.t+=dt*9.6;
+      const s=splashes[i]; s.t+=dt*6;
       if(s.t>=1){splashes.splice(i,1); continue;}
-      const up=Math.sin(s.t*Math.PI)*5;
-      ctx.fillStyle=`rgba(215,228,240,${(1-s.t)*.45})`;
-      ctx.fillRect(s.x-s.t*5,s.y-up,1.4,1.4);
-      ctx.fillRect(s.x+s.t*6,s.y-up*.7,1.4,1.4);
+      const up=Math.sin(s.t*Math.PI)*8;
+      ctx.fillStyle=`rgba(235,244,255,${(1-s.t)*.85})`;
+      ctx.fillRect(s.x-s.t*7,s.y-up,2.2,2.2);
+      ctx.fillRect(s.x+s.t*8,s.y-up*.7,2.2,2.2);
+      ctx.fillRect(s.x+s.t*2,s.y-up*1.3,2,2);
     }
   }
 
