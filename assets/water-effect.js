@@ -18,7 +18,7 @@ export function createWetGround(source) {
       baseOpacity: 0.1 + random() * 0.2,
       slant: 0.1 + random() * 0.1,
       groundY,
-      width: 0.55 + random() * 0.2,
+      width: 0.85 + random() * 0.15,
     };
   });
   const splashes = [];
@@ -77,7 +77,7 @@ export function createWetGround(source) {
 
       const depth = clamp((drop.y + 100) / 900, 0, 1);
       const length = drop.baseLength * (0.42 + depth * 0.58);
-      const opacity = drop.baseOpacity * (0.3 + depth * 0.7);
+      const opacity = drop.baseOpacity * (0.75 + depth * 0.25);
       ctx.strokeStyle = `rgba(190,210,230,${opacity})`;
       ctx.lineWidth = drop.width;
       ctx.beginPath();
