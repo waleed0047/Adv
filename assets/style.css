@@ -10,11 +10,11 @@ body.exterior-view .hero-meta,body.exterior-view .hero-foot,body.exterior-view .
 body.exterior-view #scene{background:transparent}
 .hero{z-index:5}
 .store-ui{z-index:6}
-body.exterior-view #photoRain{opacity:1}
+body.exterior-view #photoRain{opacity:1;visibility:visible}
 body.exterior-view .search-open,body.exterior-view .menu-toggle,body.exterior-view .sound-toggle,body.exterior-view .store-footer{display:none!important}
 .topbar{z-index:15;isolation:isolate;background:linear-gradient(180deg,rgba(8,9,10,.9) 0%,rgba(8,9,10,.62) 72%,rgba(8,9,10,0) 100%)}
 .brand,.topbar .top-actions{position:relative;z-index:1;text-shadow:0 1px 5px rgba(0,0,0,.95)}
 #facadeLayer{position:fixed;left:0;top:0;width:1600px;height:900px;z-index:1;pointer-events:none;overflow:hidden;transform-origin:0 0}
 #facadeImage{position:absolute;left:0;top:0;z-index:0;display:block;width:1600px;height:900px}
 #facadeShutter{position:absolute;left:475px;top:201px;z-index:1;display:block;width:650px;height:544px;max-width:none;will-change:transform}#facadeDetails{position:absolute;left:0;top:0;z-index:2;display:block;width:1600px;height:900px;max-width:none;pointer-events:none}
-body:not(.exterior-view) #photoRain{opacity:0;transition:none}
+body:not(.exterior-view) #photoRain{opacity:0;visibility:hidden;transition:none}
